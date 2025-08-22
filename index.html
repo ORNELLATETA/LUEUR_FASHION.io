@@ -1,0 +1,1125 @@
+/* Footer */<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUEUR FASHION - Stylish Clothes for Everyone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        .page {
+            display: none;
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .category-section {
+            margin: 4rem 0;
+        }
+
+        .category-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 15px;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* About Page */
+        .about-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .owner-info {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .owner-name {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contact Page */
+        .contact-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Location Page Styles */
+        .location-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-info-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .location-info-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .location-info-card p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .directions-card {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .directions-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .directions-list {
+            text-align: left;
+            list-style: none;
+            padding: 0;
+        }
+
+        .directions-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .directions-list li:before {
+            content: "📍";
+            position: absolute;
+            left: 0;
+        }
+
+        .store-hours {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .hours-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 1rem;
+                border-radius: 0 0 15px 15px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: relative;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-info, .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content,
+            .contact-content,
+            .location-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .category-title {
+                font-size: 2rem;
+                padding: 0.8rem;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-selector {
+                gap: 5px;
+            }
+
+            .lang-btn {
+                padding: 4px 8px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .cta-btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+
+            .about-content,
+            .contact-content,
+            .location-content {
+                padding: 1.5rem 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.8rem;
+                padding: 0.6rem;
+            }
+
+            .product-card {
+                margin-bottom: 1rem;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .product-info {
+                padding: 1.2rem;
+            }
+
+            .owner-name {
+                font-size: 1.6rem;
+            }
+
+            .contact-card,
+            .location-info-card,
+            .directions-card {
+                padding: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .directions-list li {
+                font-size: 0.9rem;
+                margin-bottom: 0.6rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 1.6rem;
+            }
+
+            .language-selector {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .product-image {
+                height: 200px;
+            }
+            
+            .category-title {
+                font-size: 1.6rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Large Screen Optimizations */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .hero {
+                padding: 5rem 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 2.5rem;
+            }
+            
+            .location-grid {
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .container {
+                max-width: 1600px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">LUEUR FASHION</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" class="nav-link" data-en="Home" data-fr="Accueil" data-rw="Ahabanza">Home</a></li>
+                <li><a onclick="showPage('about')" class="nav-link" data-en="About Us" data-fr="À Propos" data-rw="Ibibacu">About Us</a></li>
+                <li><a onclick="showPage('location')" class="nav-link" data-en="Location" data-fr="Localisation" data-rw="Aho turi">Location</a></li>
+                <li><a onclick="showPage('contact')" class="nav-link" data-en="Contact" data-fr="Contact" data-rw="Twandikire">Contact</a></li>
+            </ul>
+            <div class="language-selector">
+                <button class="lang-btn active" onclick="changeLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="changeLanguage('fr')">FR</button>
+                <button class="lang-btn" onclick="changeLanguage('rw')">RW</button>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <h1 class="hero-title" data-en="Welcome to LUEUR FASHION" data-fr="Bienvenue chez LUEUR FASHION" data-rw="Murakaza neza kuri LUEUR FASHION">Welcome to LUEUR FASHION</h1>
+                <p class="hero-subtitle" data-en="Discover stylish and quality clothes for both men and women" data-fr="Découvrez des vêtements élégants et de qualité pour hommes et femmes" data-rw="Shakisha imyenda myiza kandi yujuje ubwiza kubagabo nabagore">Discover stylish and quality clothes for both men and women</p>
+                <a href="#" class="cta-btn" data-en="Shop Now" data-fr="Acheter Maintenant" data-rw="Gura Ubu">Shop Now</a>
+            </section>
+
+            <!-- Men's Fashion Section -->
+            <section class="category-section">
+                <h2 class="category-title" data-en="Men's Fashion" data-fr="Mode Homme" data-rw="Imyenda y'Abagabo">Men's Fashion</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=face" alt="Men's Casual Shirt">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Casual Business Shirt" data-fr="Chemise Business Décontractée" data-rw="Ishati ya Kazi">Casual Business Shirt</h3>
+                            <p class="product-desc" data-en="Perfect for office and casual meetings" data-fr="Parfait pour le bureau et les réunions décontractées" data-rw="Nziza ku kazi no mu nama">Perfect for office and casual meetings</p>
+                            <div class="product-price">35,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=300&fit=crop" alt="Men's Suit">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Classic Suit" data-fr="Costume Classique" data-rw="Ikositimu">Classic Suit</h3>
+                            <p class="product-desc" data-en="Elegant formal wear for special occasions" data-fr="Tenue formelle élégante pour occasions spéciales" data-rw="Imyenda y'ubushyi mu bihe byihariye">Elegant formal wear for special occasions</p>
+                            <div class="product-price">85,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop" alt="Men's Casual Wear">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Casual T-Shirt" data-fr="T-Shirt Décontracté" data-rw="T-shirt">Casual T-Shirt</h3>
+                            <p class="product-desc" data-en="Comfortable everyday wear" data-fr="Vêtement quotidien confortable" data-rw="Imyenda yoroshye ya buri munsi">Comfortable everyday wear</p>
+                            <div class="product-price">15,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop" alt="Men's Jeans">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Denim Jeans" data-fr="Jean en Denim" data-rw="Jeans">Denim Jeans</h3>
+                            <p class="product-desc" data-en="High-quality denim for everyday style" data-fr="Denim de haute qualité pour le style quotidien" data-rw="Jeans nziza za buri munsi">High-quality denim for everyday style</p>
+                            <div class="product-price">28,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&h=300&fit=crop" alt="Men's Jacket">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Stylish Jacket" data-fr="Veste Élégante" data-rw="Jakete y'ubwiza">Stylish Jacket</h3>
+                            <p class="product-desc" data-en="Perfect layer for any season" data-fr="Couche parfaite pour toute saison" data-rw="Nziza mu gihe icyo ari cyo cyose">Perfect layer for any season</p>
+                            <div class="product-price">45,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?w=400&h=300&fit=crop" alt="Men's Polo">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Polo Shirt" data-fr="Polo" data-rw="Polo">Polo Shirt</h3>
+                            <p class="product-desc" data-en="Smart casual polo for versatile styling" data-fr="Polo smart casual pour un style polyvalent" data-rw="Polo nziza ikoreshwa ahantu henshi">Smart casual polo for versatile styling</p>
+                            <div class="product-price">22,000 RWF</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Women's Fashion Section -->
+            <section class="category-section">
+                <h2 class="category-title" data-en="Women's Fashion" data-fr="Mode Femme" data-rw="Imyenda y'Abagore">Women's Fashion</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=300&fit=crop" alt="Women's Dress">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Elegant Dress" data-fr="Robe Élégante" data-rw="Umukandara w'ubwiza">Elegant Dress</h3>
+                            <p class="product-desc" data-en="Beautiful dress for special occasions" data-fr="Belle robe pour occasions spéciales" data-rw="Umukandara mwiza w'ibihe byihariye">Beautiful dress for special occasions</p>
+                            <div class="product-price">40,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=300&fit=crop" alt="Women's Blouse">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Silk Blouse" data-fr="Blouse en Soie" data-rw="Blouse ya Silk">Silk Blouse</h3>
+                            <p class="product-desc" data-en="Luxurious silk blouse for professional wear" data-fr="Blouse en soie luxueuse pour tenue professionnelle" data-rw="Blouse ya silk nziza y'akazi">Luxurious silk blouse for professional wear</p>
+                            <div class="product-price">32,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=300&fit=crop" alt="Women's Jeans">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Skinny Jeans" data-fr="Jean Skinny" data-rw="Jeans Skinny">Skinny Jeans</h3>
+                            <p class="product-desc" data-en="Comfortable and stylish everyday jeans" data-fr="Jeans quotidiens confortables et élégants" data-rw="Jeans zoroshye kandi ziza za buri munsi">Comfortable and stylish everyday jeans</p>
+                            <div class="product-price">25,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=300&fit=crop" alt="Women's Blazer">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Business Blazer" data-fr="Blazer Business" data-rw="Blazer y'Akazi">Business Blazer</h3>
+                            <p class="product-desc" data-en="Professional blazer for office wear" data-fr="Blazer professionnel pour tenue de bureau" data-rw="Blazer nziza y'akazi">Professional blazer for office wear</p>
+                            <div class="product-price">48,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop" alt="Women's Skirt">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="A-Line Skirt" data-fr="Jupe A-Line" data-rw="Jupe A-Line">A-Line Skirt</h3>
+                            <p class="product-desc" data-en="Versatile skirt for any occasion" data-fr="Jupe polyvalente pour toute occasion" data-rw="Jupe ikoreshwa ahantu henshi">Versatile skirt for any occasion</p>
+                            <div class="product-price">18,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="sweaters.PNG" alt="Women's Sweater">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Cozy Sweater" data-fr="Pull Douillet" data-rw="Sweater y'ubushyuhe">Cozy Sweater</h3>
+                            <p class="product-desc" data-en="Warm and comfortable for cooler days" data-fr="Chaud et confortable pour les jours frais" data-rw="Ishyushye kandi yoroshye mu minsi y'ubukonje">Warm and comfortable for cooler days</p>
+                            <div class="product-price">30,000 RWF</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Accessories Section -->
+            <section class="category-section">
+                <h2 class="category-title" data-en="Accessories" data-fr="Accessoires" data-rw="Ibikoresho">Accessories</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop" alt="Handbag">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Designer Handbag" data-fr="Sac à Main Designer" data-rw="Agasahani k'intoki">Designer Handbag</h3>
+                            <p class="product-desc" data-en="Stylish handbag for everyday use" data-fr="Sac à main élégant pour usage quotidien" data-rw="Agasahani k'ubwiza ka buri munsi">Stylish handbag for everyday use</p>
+                            <div class="product-price">35,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=300&fit=crop" alt="Watch">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Classic Watch" data-fr="Montre Classique" data-rw="Isaha">Classic Watch</h3>
+                            <p class="product-desc" data-en="Elegant timepiece for any outfit" data-fr="Pièce d'horlogerie élégante pour toute tenue" data-rw="Isaha nziza igenda n'imyenda yose">Elegant timepiece for any outfit</p>
+                            <div class="product-price">45,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="sunglasses.PNG" alt="Sunglasses">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Designer Sunglasses" data-fr="Lunettes de Soleil Designer" data-rw="Inyoni z'iziko">Designer Sunglasses</h3>
+                            <p class="product-desc" data-en="Trendy sunglasses for sunny days" data-fr="Lunettes de soleil tendance pour les beaux jours" data-rw="Inyoni z'iziko nziza z'igihe cy'iziko">Trendy sunglasses for sunny days</p>
+                            <div class="product-price">20,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&h=300&fit=crop" alt="Shoes">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Leather Shoes" data-fr="Chaussures en Cuir" data-rw="Inkweto z'uruhu">Leather Shoes</h3>
+                            <p class="product-desc" data-en="Quality leather shoes for formal occasions" data-fr="Chaussures en cuir de qualité pour occasions formelles" data-rw="Inkweto z'uruhu nziza z'ibihe byiza">Quality leather shoes for formal occasions</p>
+                            <div class="product-price">55,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=300&fit=crop" alt="Belt">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Leather Belt" data-fr="Ceinture en Cuir" data-rw="Umukandara w'uruhu">Leather Belt</h3>
+                            <p class="product-desc" data-en="Premium leather belt for any outfit" data-fr="Ceinture en cuir premium pour toute tenue" data-rw="Umukandara w'uruhu mwiza ugenda n'imyenda yose">Premium leather belt for any outfit</p>
+                            <div class="product-price">12,000 RWF</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&h=300&fit=crop" alt="Jewelry">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title" data-en="Fashion Jewelry" data-fr="Bijoux de Mode" data-rw="Amayumba">Fashion Jewelry</h3>
+                            <p class="product-desc" data-en="Beautiful jewelry to complement your style" data-fr="Beaux bijoux pour compléter votre style" data-rw="Amayumba meza y'ubwiza">Beautiful jewelry to complement your style</p>
+                            <div class="product-price">8,000 RWF</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <section class="about-content">
+                <h2 class="section-title" data-en="About LUEUR FASHION" data-fr="À Propos de LUEUR FASHION" data-rw="Ibibacu kuri LUEUR FASHION">About LUEUR FASHION</h2>
+                <p class="about-text" data-en="LUEUR FASHION is a premium clothing brand dedicated to providing stylish, high-quality fashion for both men and women. We believe that everyone deserves to look and feel their best, which is why we carefully curate our collections to offer the latest trends and timeless classics." data-fr="LUEUR FASHION est une marque de vêtements haut de gamme dédiée à fournir une mode élégante et de haute qualité pour hommes et femmes. Nous croyons que chacun mérite de paraître et de se sentir au mieux, c'est pourquoi nous sélectionnons soigneusement nos collections pour offrir les dernières tendances et les classiques intemporels." data-rw="LUEUR FASHION ni ikompanyi ikora imyenda y'ubwiza igamije gutanga imyenda myiza kandi ishimishije kubagabo nabagore. Twizera ko buri muntu akwiriye kugaragara neza no kumva yishimye, kubera iyo mpamvu duhitamo neza inyubako zacu kugirango duhe imyambare y'ubwiza kandi idashira">LUEUR FASHION is a premium clothing brand dedicated to providing stylish, high-quality fashion for both men and women. We believe that everyone deserves to look and feel their best, which is why we carefully curate our collections to offer the latest trends and timeless classics.</p>
+                
+                <p class="about-text" data-en="Our mission is to make fashion accessible to everyone while maintaining the highest standards of quality and style. We pride ourselves on offering exceptional customer service and creating pieces that make you feel confident and beautiful." data-fr="Notre mission est de rendre la mode accessible à tous tout en maintenant les plus hauts standards de qualité et de style. Nous sommes fiers d'offrir un service client exceptionnel et de créer des pièces qui vous font sentir confiant et belle." data-rw="Intego yacu ni ugushaka ko imyenda y'ubwiza iboneka kuri buri wese mu gihe twubaha ubwiza n'imiterere myiza. Twishimira gutanga serivise nziza za kasitoma no gukora imyenda ikangurira ubwiyunge n'ubwiza">Our mission is to make fashion accessible to everyone while maintaining the highest standards of quality and style. We pride ourselves on offering exceptional customer service and creating pieces that make you feel confident and beautiful.</p>
+
+                <div class="owner-info">
+                    <h3 class="owner-title" data-en="Meet Our Owner" data-fr="Rencontrez Notre Propriétaire" data-rw="Menye Nyirayo">Meet Our Owner</h3>
+                    <div class="owner-name">TETA NKURUNZIZA ORNELLA</div>
+                    <p class="owner-desc" data-en="Founder and Creative Director of LUEUR FASHION, passionate about bringing style and elegance to everyone's wardrobe." data-fr="Fondatrice et Directrice Créative de LUEUR FASHION, passionnée par l'apport de style et d'élégance à la garde-robe de chacun." data-rw="Uwahinze kandi akayobora LUEUR FASHION, ukunda cyane kuzana ubwiza n'ubwiyunge mu myenda ya buri wese">Founder and Creative Director of LUEUR FASHION, passionate about bringing style and elegance to everyone's wardrobe.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Location Page -->
+        <div id="location" class="page">
+            <section class="location-content">
+                <h2 class="section-title" data-en="Visit Our Store" data-fr="Visitez Notre Magasin" data-rw="Sura Iduka ryacu">Visit Our Store</h2>
+                <p class="location-intro" data-en="Come and explore our amazing collection of stylish clothes and accessories at our beautiful store location." data-fr="Venez explorer notre incroyable collection de vêtements élégants et d'accessoires dans notre magnifique magasin." data-rw="Uje urebe inyubako zacu nziza z'imyenda n'ibikoresho mu duka ryacu riri ahantu heza.">Come and explore our amazing collection of stylish clothes and accessories at our beautiful store location.</p>
+
+                <div class="location-grid">
+                    <div class="location-info-card">
+                        <h3 data-en="Our Address" data-fr="Notre Adresse" data-rw="Aho turi">Our Address</h3>
+                        <p><strong>LUEUR FASHION</strong></p>
+                        <p data-en="REMERA, Street KK509" data-fr="REMERA, Rue KK509" data-rw="REMERA, Umuhanda KK509">REMERA, Street KK509</p>
+                        <p data-en="Kigali, Rwanda" data-fr="Kigali, Rwanda" data-rw="Kigali, Rwanda">Kigali, Rwanda</p>
+                    </div>
+
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <h3 data-en="Interactive Map" data-fr="Carte Interactive" data-rw="Ikarita">Interactive Map</h3>
+                            <p data-en="📍 REMERA - Street KK509" data-fr="📍 REMERA - Rue KK509" data-rw="📍 REMERA - Umuhanda KK509">📍 REMERA - Street KK509</p>
+                            <p data-en="Click to open in Google Maps" data-fr="Cliquez pour ouvrir dans Google Maps" data-rw="Kanda kugirango ufungure muri Google Maps">Click to open in Google Maps</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/REMERA+Street+KK509+Kigali+Rwanda" target="_blank" class="cta-btn" data-en="Open in Maps" data-fr="Ouvrir dans Maps" data-rw="Fungura mu Karita">Open in Maps</a>
+                    </div>
+                </div>
+
+                <div class="directions-card">
+                    <h3 data-en="How to Find Us" data-fr="Comment Nous Trouver" data-rw="Uburyo bwo kuduha">How to Find Us</h3>
+                    <ul class="directions-list">
+                        <li data-en="Located in REMERA district, one of Kigali's vibrant areas" data-fr="Situé dans le district de REMERA, l'une des zones dynamiques de Kigali" data-rw="Duri mu karere ka REMERA, kimwe mu turere tw'ubuzima bwa Kigali">Located in REMERA district, one of Kigali's vibrant areas</li>
+                        <li data-en="Easy access by public transport and private vehicles" data-fr="Accès facile par transport public et véhicules privés" data-rw="Byoroshye kugera hakoreshejwe ubwikorezi rusange n'amotari yihariye">Easy access by public transport and private vehicles</li>
+                        <li data-en="Look for our LUEUR FASHION sign on Street KK509" data-fr="Cherchez notre enseigne LUEUR FASHION sur la rue KK509" data-rw="Shakisha ikimenyetso cyacu cya LUEUR FASHION ku muhanda KK509">Look for our LUEUR FASHION sign on Street KK509</li>
+                        <li data-en="Free parking available for customers" data-fr="Parking gratuit disponible pour les clients" data-rw="Aho guhagarika amotari kubuntu kubaguzi">Free parking available for customers</li>
+                    </ul>
+                </div>
+
+                <div class="store-hours">
+                    <h3 class="section-title" data-en="Store Hours" data-fr="Horaires du Magasin" data-rw="Igihe Iduka Rifungura">Store Hours</h3>
+                    <div class="hours-grid">
+                        <div class="hours-card">
+                            <h4 data-en="Monday - Friday" data-fr="Lundi - Vendredi" data-rw="Kwamunsi - Kwagatanu">Monday - Friday</h4>
+                            <p>8:00 AM - 8:00 PM</p>
+                        </div>
+                        <div class="hours-card">
+                            <h4 data-en="Saturday" data-fr="Samedi" data-rw="Kwagatandatu">Saturday</h4>
+                            <p>9:00 AM - 9:00 PM</p>
+                        </div>
+                        <div class="hours-card">
+                            <h4 data-en="Sunday" data-fr="Dimanche" data-rw="Kucyumweru">Sunday</h4>
+                            <p>10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-grid" style="margin-top: 2rem;">
+                    <div class="location-info-card">
+                        <h3 data-en="Contact Information" data-fr="Informations de Contact" data-rw="Amakuru yo Kuvugana">Contact Information</h3>
+                        <p><strong data-en="Phone" data-fr="Téléphone" data-rw="Telefoni">Phone:</strong> 0798222396</p>
+                        <p><strong data-en="Email" data-fr="Email" data-rw="Imeyili">Email:</strong> ornellatetankurunziza@gmail.com</p>
+                        <p><strong data-en="Owner" data-fr="Propriétaire" data-rw="Nyirayo">Owner:</strong> TETA NKURUNZIZA ORNELLA</p>
+                    </div>
+
+                    <div class="directions-card">
+                        <h3 data-en="What to Expect" data-fr="À Quoi S'Attendre" data-rw="Icyo Witekereza">What to Expect</h3>
+                        <ul class="directions-list">
+                            <li data-en="Wide selection of men's and women's fashion" data-fr="Large sélection de mode homme et femme" data-rw="Hitamo ryinshi ry'imyenda y'abagabo n'abagore">Wide selection of men's and women's fashion</li>
+                            <li data-en="Quality accessories and jewelry" data-fr="Accessoires et bijoux de qualité" data-rw="Ibikoresho n'amayumba y'ubwiza">Quality accessories and jewelry</li>
+                            <li data-en="Friendly and knowledgeable staff" data-fr="Personnel amical et compétent" data-rw="Abakozi beza kandi bazi">Friendly and knowledgeable staff</li>
+                            <li data-en="Comfortable shopping environment" data-fr="Environnement de shopping confortable" data-rw="Aho guhinga heza kandi horoshye">Comfortable shopping environment</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <section class="contact-content">
+                <h2 class="section-title" data-en="Contact Us" data-fr="Contactez-Nous" data-rw="Twandikire">Contact Us</h2>
+                <p class="contact-intro" data-en="Get in touch with us for any questions, orders, or fashion inquiries. We're here to help!" data-fr="Contactez-nous pour toute question, commande ou demande de mode. Nous sommes là pour vous aider!" data-rw="Twandikire kubindi byose, gusaba imyenda cyangwa ibibazo. Turi hano kubagufasha!">Get in touch with us for any questions, orders, or fashion inquiries. We're here to help!</p>
+
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3 data-en="Phone" data-fr="Téléphone" data-rw="Telefoni">Phone</h3>
+                        <p>0798222396</p>
+                    </div>
+                    <div class="contact-card">
+                        <h3 data-en="Email" data-fr="Email" data-rw="Imeyili">Email</h3>
+                        <p>ornellatetankurunziza@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 class="form-title" data-en="Send us a Message" data-fr="Envoyez-nous un Message" data-rw="Twohereze Ubutumwa">Send us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label data-en="Name" data-fr="Nom" data-rw="Izina">Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Email" data-fr="Email" data-rw="Imeyili">Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Subject" data-fr="Sujet" data-rw="Ingingo">Subject</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Message" data-fr="Message" data-rw="Ubutumwa">Message</label>
+                            <textarea rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="cta-btn" data-en="Send Message" data-fr="Envoyer le Message" data-rw="Ohereza Ubutumwa">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-en="© 2024 LUEUR FASHION. All rights reserved." data-fr="© 2024 LUEUR FASHION. Tous droits réservés." data-rw="© 2024 LUEUR FASHION. Uburenganzira bwose burahagarikwa.">&copy; 2024 LUEUR FASHION. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        // Navigation functions
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Language switching function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update all text elements
+            const elements = document.querySelectorAll('[data-' + lang + ']');
+            elements.forEach(element => {
+                element.textContent = element.getAttribute('data-' + lang);
+            });
+        }
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const messages = {
+                en: 'Thank you for your message! We will get back to you soon.',
+                fr: 'Merci pour votre message! Nous vous répondrons bientôt.',
+                rw: 'Urakoze kubw\'ubutumwa bwawe! Tuzagusubiza vuba.'
+            };
+            
+            alert(messages[currentLanguage]);
+            this.reset();
+        });
+
+        // Mobile menu functionality
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Smooth animations on scroll
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
